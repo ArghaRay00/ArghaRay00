@@ -1,6 +1,6 @@
 ### Hey, I'm Argha
 
-Software engineer in Bangalore. Nine years of building backend systems that actually run in production — mostly at [Motorola Solutions](https://www.motorolasolutions.com/), where I work on the infrastructure behind their push-to-talk platform.
+Backend engineer in Bangalore. More than nine years of building systems that run in production, five of them at [Motorola Solutions](https://www.motorolasolutions.com/), where I work on the platform behind their push-to-talk service.
 
 I care about systems that are reliable, codebases that are honest, and tools that make other people's work easier. I write Java, TypeScript, Python, and C# during the week. On nights and weekends, I build things that probably shouldn't exist but do anyway.
 
@@ -12,17 +12,21 @@ Lately I've been deep into agent engineering — the layer between AI models and
 
 ### What I do at work
 
-**Authorization & Access Control** · Java, Spring Boot, PostgreSQL — Own the RBAC microservice for Motorola's Kodiak platform. Six roles, thirty-five resource types, hex-encoded permission bitmasks. Wrote the integration test suite, refactored the monolith, built the cross-service integration with [CAT](https://waveoncloud.com/).
+**Identity and access management (IAM)** · Java 21, Spring Boot, OAuth 2.0, OIDC, Keycloak, Vault PKI. Sole developer on the identity service side of a certificate-based sign-in flow for push-to-talk clients: certificate enrolment, service tokens from a JWT client assertion with DPoP, renewal, revocation, and the token check that resource servers share. In review as 39 pull requests.
 
-**PostgreSQL Infrastructure** · Python, Patroni, pgEdge, pgBackRest — Helping architect a highly available PostgreSQL backend for 60TB of call recordings. Built a Python wrapper for pgBackRest with monitoring and benchmarking. Running the PoC.
+**Multi-site high availability** · Keycloak, RabbitMQ, GridGain, TimesTen, Consul, Vault, F5, Azure. HA testing on a three-site deployment and the lab setups around it. Snapshot restores, root-cause work across the stack, and a Python bring-up engine that starts a setup each morning and reports its health.
 
-**Kaiser Program** · ASP.NET Core, C#, TypeScript, AWS Lambda, IoT Core — Built WiFi Enterprise certificate management end to end across two repos (OnePortal + Device Cloud Services). Database schema design, S3 storage, certificate lifecycle APIs, IoT topic rules for device-side distribution. Biggest feature I shipped in 2025.
+**Automation and AI agents** · Python, Model Context Protocol (MCP). A Keycloak upgrade tool that ran an eight-window upgrade and rollback cycle on a lab setup. Four agents that GitHub Copilot calls over MCP for platform tasks, dry-run by default, with guard rules in code.
 
-**Telecom Platform (OnePortal)** · Angular 5→19, ASP.NET Core, SQL Server, AWS — Three years full-stack on Motorola's multi-tenant provisioning portal. Device cloning, carrier transition (Telna → WirelessLogic), webhook integrations, gateway management, notification center, license renewal webhooks, Mototrbo R7 DualMode device support, reseller bulk operations, EVA token authentication, .NET 5→8 migration. Identified seven patent candidates through IPR analysis.
+**PostgreSQL** · Python, pgBackRest, Patroni. A Python wrapper around pgBackRest for backup and restore, merged in May 2026, with benchmarks up to 155 GB to size a 60 TB store. PostgreSQL KPIs added to the platform stats collector.
 
-**Device Cloud Services** · TypeScript, AWS Lambda, IoT Core, DynamoDB — Serverless device management layer. Built Lambda handlers for Kaiser certificate distribution, production config rollouts. Independently reinvestigated a major outage and corrected the accepted root cause analysis.
+**Authorization and access control** · Java, Spring Boot. Role and permission provisioning, audit log events, an API test suite of 449 test methods, and the requests list API for [CAT](https://waveoncloud.com/).
 
-**Internal tools** — A Bash deployment tool the team uses daily (20+ commands, health checks, auto-rollback, golden image management). A Jira-to-Chat notification system. Designed an AYT analytics config service (Java 21, HANA, Kafka). Ran a two-day agentic engineering workshop for the team.
+**WiFi Enterprise certificate management** · ASP.NET Core, C#, TypeScript, AWS Lambda, IoT Core. Certificate management across two repos (OnePortal and Device Cloud Services): schema design, S3 storage, certificate APIs, and an IoT topic rule for device-side distribution. The largest feature I shipped in 2025.
+
+**Provisioning portal (OnePortal)** · Angular, ASP.NET Core, SQL Server, AWS. Four years full-stack on the multi-tenant provisioning portal: device management on AWS IoT, device cloning, the Canada carrier switch (Telna to Wireless Logic), gateway management, licence renewal webhooks, Mototrbo R7 dual-mode support, and the .NET 5 and .NET 8 upgrades.
+
+**Internal tools.** A Bash deployment tool for shared test servers (20 commands, health checks, auto-rollback, config drift detection). A daily Jira defect digest for two teams. A two-session agentic engineering workshop.
 
 ---
 
@@ -71,7 +75,9 @@ The repos are all here. Some are polished, most are learning artifacts. That's t
 
 **Backend** — Spring Boot, ASP.NET Core, NestJS, FastAPI, Entity Framework, TypeORM
 
-**Data** — PostgreSQL, SQL Server, DynamoDB, Elasticsearch, Redis, SQLite
+**Identity (IAM)** — OAuth 2.0, OpenID Connect (OIDC), DPoP, JWT, SSO, Keycloak, Okta, HashiCorp Vault
+
+**Data & Messaging** — PostgreSQL, SQL Server, TimesTen, GridGain, DynamoDB, RabbitMQ, Redis, SQLite
 
 **Cloud & Infra** — AWS (Lambda, IoT Core, S3, DynamoDB), Docker, Cloudflare (Pages, Tunnel, Access), GitHub Actions, Azure DevOps
 
