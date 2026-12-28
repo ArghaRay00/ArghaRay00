@@ -1,60 +1,48 @@
 ### Hey, I'm Argha
 
-Backend engineer in Bangalore. More than nine years of building systems that run in production, five of them at [Motorola Solutions](https://www.motorolasolutions.com/), where I work on the platform behind their push-to-talk service.
-
-I care about systems that are reliable, codebases that are honest, and tools that make other people's work easier. I write Java, TypeScript, Python, and C# during the week. On nights and weekends, I build things that probably shouldn't exist but do anyway.
-
-Lately I've been deep into agent engineering — the layer between AI models and the real world. How do you give an agent memory? How does it know when to speak and when to listen? I'm building my way toward answers.
+Senior Software Engineer at [Motorola Solutions](https://www.motorolasolutions.com/) in Bangalore, with more than nine years of experience. The current work is sign-in, PostgreSQL backups and high availability for a push-to-talk service. AI agents are the other part of the work, at Motorola Solutions and in open source.
 
 [argha.dev](https://argha.dev) · [LinkedIn](https://www.linkedin.com/in/argha94/) · [X](https://x.com/argharay94)
 
 ---
 
-### What I do at work
+### Work
 
-**Identity and access management (IAM)** · Java 21, Spring Boot, OAuth 2.0, OIDC, Keycloak, Vault PKI. Sole developer on the identity service side of a certificate-based sign-in flow for push-to-talk clients: certificate enrolment, service tokens from a JWT client assertion with DPoP, renewal, revocation, and the token check that resource servers share. In review as 39 pull requests.
+**Sign-in for push-to-talk clients.** After one normal login, a client signs in with a short-lived certificate, without a call to the central login server each time. Sole developer on the identity service side. In review. (Java 21, Spring Boot, OAuth 2.0, OIDC, Keycloak, Vault)
 
-**Multi-site high availability** · Keycloak, RabbitMQ, GridGain, TimesTen, Consul, Vault, F5, Azure. HA testing on a three-site deployment and the lab setups around it. Snapshot restores, root-cause work across the stack, and a Python bring-up engine that starts a setup each morning and reports its health.
+**PostgreSQL backup and restore.** Built the backup tool for a database service planned to hold about 60 TB, and ran the benchmarks used for sizing. Merged. (Python, pgBackRest, Patroni)
 
-**Automation and AI agents** · Python, Model Context Protocol (MCP). A Keycloak upgrade tool that ran an eight-window upgrade and rollback cycle on a lab setup. Four agents that GitHub Copilot calls over MCP for platform tasks, dry-run by default, with guard rules in code.
+**Multi-site test environments.** Ran the high-availability tests on a three-site deployment and traced failures across the login, messaging and database services. Built a tool that starts the lab setups each morning, checks them and posts the result to the team. (Python, Keycloak, RabbitMQ, Azure, Linux)
 
-**PostgreSQL** · Python, pgBackRest, Patroni. A Python wrapper around pgBackRest for backup and restore, merged in May 2026, with benchmarks up to 155 GB to size a 60 TB store. PostgreSQL KPIs added to the platform stats collector.
+**AI agents for platform tasks.** The agents run from GitHub Copilot. One upgraded a service to a new Spring Boot version and raised a draft pull request. (Python, MCP)
 
-**Authorization and access control** · Java, Spring Boot. Role and permission provisioning, audit log events, an API test suite of 449 test methods, and the requests list API for [CAT](https://waveoncloud.com/).
+**Authorization Service.** Each new agency gets its default roles and permissions when it is created, and changes are written to the audit log. (Java, Spring Boot, RBAC)
 
-**WiFi Enterprise certificate management** · ASP.NET Core, C#, TypeScript, AWS Lambda, IoT Core. Certificate management across two repos (OnePortal and Device Cloud Services): schema design, S3 storage, certificate APIs, and an IoT topic rule for device-side distribution. The largest feature I shipped in 2025.
-
-**Provisioning portal (OnePortal)** · Angular, ASP.NET Core, SQL Server, AWS. Four years full-stack on the multi-tenant provisioning portal: device management on AWS IoT, device cloning, the Canada carrier switch (Telna to Wireless Logic), gateway management, licence renewal webhooks, Mototrbo R7 dual-mode support, and the .NET 5 and .NET 8 upgrades.
-
-**Internal tools.** A Bash deployment tool for shared test servers (20 commands, health checks, auto-rollback, config drift detection). A daily Jira defect digest for two teams. A two-session agentic engineering workshop.
+**Portal and device cloud, 2021 to 2025.** WiFi certificates that administrators manage in the portal and devices download from the cloud. The page operators used to move devices to a new carrier in Canada. Self-service SIM swap, licence renewal, and the .NET 5 and .NET 8 upgrades. (C#, ASP.NET Core, Angular, SQL Server, AWS IoT, Lambda)
 
 ---
 
-### What I build outside work
+### Projects
 
-**[Vesper](https://vesper.argha.dev/chat)** — A 24/7 personalized conversational agent on my VPS, reachable over Telegram. Built on a three-layer cognitive architecture — identity, perception (emotional state, context reading, signal detection), and cognition (seven engagement modes: attentive listening, casual conversation, counsel, curiosity, research, celebration, vigilance).
+**[Vesper](https://vesper.argha.dev/chat)** is a personal AI agent that runs all day on a small server. It answers on Telegram, searches my notes and the web, and has a public chat where visitors can ask about my work. (Python, FastAPI, Docker)
 
-Searches the web autonomously via self-hosted SearXNG, writes daily reviews, compiles wiki pages from raw sources, learns from guest conversations. [Talk to her](https://vesper.argha.dev/chat) — she's friendly.
+**[harnesskit](https://github.com/ArghaRay00/harnesskit)** is an open-source framework for building AI agents. It handles tool calls, permissions, memory limits and the choice of model. An agent can use a cloud model, a local model, or rules with no model. (TypeScript)
 
-Stack: Python, FastAPI, SearXNG, APScheduler, Groq Whisper, GitHub Actions CI/CD. Runs on an Oracle ARM VPS behind Cloudflare Tunnel.
+**[jobtrack-autopilot](https://github.com/ArghaRay00/jobtrack-autopilot)** reads recruiter emails, sorts them by company and stage, and drafts replies. Every draft waits for approval on Telegram, and nothing is sent automatically. (Python, Gmail API, SQLite)
 
-**[harnesskit](https://github.com/ArghaRay00/harnesskit)** — Open-source agent orchestration framework. Tool registry, permission engine, query loop, context manager with cache-aware compaction, agent spawner, hook system, model router. Three intelligence levels — rule-based (no model, $0), hybrid (local model), full agent (cloud model) — same architecture across all three. Extracted from the patterns I kept rebuilding.
+**[Streaming platform](https://argha.dev/posts/streaming-video-on-a-zero-dollar-server)** lets people rent a film and watch it online. The first version served video from a free server. The second uses a video delivery network, with the same login and player. (NestJS, React, Shaka Player)
 
-**[jobtrack-autopilot](https://github.com/ArghaRay00/jobtrack-autopilot)** — Gmail-driven job-search autopilot. Haiku classifies recruiter threads, scores JD fit against your profile, detects ghosted threads, generates leave-aware reschedule slots, and drafts replies in your voice into Gmail Drafts (never auto-sends). Telegram preview with inline approve/reject. Runs unattended on a small VPS — flock-guarded sync, idempotent nudges, config-driven persona. Open-sourced after running my own job hunt for months.
+**PrepForge** is an interview practice tool. It schedules each problem for review based on how well it was answered last time. (Python, FastAPI, React, SQLite)
 
-**[Streaming platform](https://argha.dev/posts/streaming-video-on-a-zero-dollar-server)** — TVOD movie rental platform. NestJS + React + Shaka Player. Two versions — self-hosted HLS (zero cost) and Bunny Stream CDN (per-segment token auth via Shaka's network engine). Swapping the delivery layer required zero changes to auth, sessions, or the player.
+**[Jira Ticket Creator](https://github.com/ArghaRay00/jira-ticket-creator)** is a VS Code extension that creates Jira tickets, one at a time or in bulk. It works with company Jira servers behind single sign-on. (JavaScript)
 
-**PrepForge** — Interview prep system. 3,000+ DSA problems with company-wise tagging, system design scenarios, OOD problems. FSRS spaced repetition to surface problems based on forgetting curves. Python + FastAPI + React + SQLite.
-
-**[Jira Ticket Creator](https://github.com/ArghaRay00/jira-ticket-creator)** — Zero-dependency VS Code extension for creating Jira tickets with AI. Single and bulk creation, cookie auth for enterprise Jira behind SSO/IAP. Distributed to my team via GitHub Releases.
-
-**[OnlineExam](https://github.com/ArghaRay00/OnlineExam)** — Exam system I wrote in college (.NET Framework 4.5), rewrote a decade later in .NET 9 with Clean Architecture. Carter, MediatR, EF Core 9, xUnit, GitHub Actions CI.
+**[OnlineExam](https://github.com/ArghaRay00/OnlineExam)** is a college project for online exams, rewritten ten years later. (.NET 9, EF Core, PostgreSQL)
 
 ---
 
 ### Things I've explored
 
-I learn by building. Some finished, some half-done, some just me figuring out how something works:
+Smaller repositories, written to learn how something works:
 
 - Distributed key-value store (Dynamo-style gossip protocol)
 - Load balancer in C#
@@ -65,30 +53,24 @@ I learn by building. Some finished, some half-done, some just me figuring out ho
 - Server-Sent Events for real-time push
 - SOLID principles with before/after refactoring
 
-The repos are all here. Some are polished, most are learning artifacts. That's the point.
-
 ---
 
 ### Tech
 
-**Languages** — Java, TypeScript, Python, C#, Bash, SQL
+**Languages:** Java, TypeScript, Python, C#, Bash, SQL
 
-**Backend** — Spring Boot, ASP.NET Core, NestJS, FastAPI, Entity Framework, TypeORM
+**Backend:** Spring Boot, ASP.NET Core, NestJS, FastAPI, Entity Framework
 
-**Identity (IAM)** — OAuth 2.0, OpenID Connect (OIDC), DPoP, JWT, SSO, Keycloak, Okta, HashiCorp Vault
+**Identity (IAM):** OAuth 2.0, OpenID Connect (OIDC), DPoP, JWT, SSO, Keycloak, Okta, HashiCorp Vault
 
-**Data & Messaging** — PostgreSQL, SQL Server, TimesTen, GridGain, DynamoDB, RabbitMQ, Redis, SQLite
+**Data and messaging:** PostgreSQL, SQL Server, TimesTen, GridGain, DynamoDB, RabbitMQ, Redis
 
-**Cloud & Infra** — AWS (Lambda, IoT Core, S3, DynamoDB), Docker, Cloudflare (Pages, Tunnel, Access), GitHub Actions, Azure DevOps
+**Cloud and infrastructure:** AWS (Lambda, IoT Core, S3), Azure, Docker, Cloudflare, GitHub Actions, Azure DevOps
 
-**Frontend** — Angular, React — I can build UIs but my heart is in the backend
+**Frontend:** Angular, React
 
-**Agent Engineering** — Anthropic API (Sonnet/Haiku), Claude Code, MCP servers, prompt engineering, context engineering, tool orchestration, RAG-when-it-actually-helps
+**AI agents:** MCP servers, tool orchestration, context engineering, Anthropic API, GitHub Copilot
 
 ---
 
-### Let's talk
-
-I'm always happy to chat about backend systems, agent architecture, or whatever you're building. The full story is at [argha.dev/about](https://argha.dev/about).
-
-[argha.dev](https://argha.dev) · [LinkedIn](https://www.linkedin.com/in/argha94/) · [X](https://x.com/argharay94)
+More about the work is at [argha.dev/about](https://argha.dev/about).
